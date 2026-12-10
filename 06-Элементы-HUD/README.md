@@ -1,0 +1,45 @@
+# Отдельные элементы HUD · HUD Manager 0.4.78
+
+[Вся галерея](../README.md)
+
+## EMD.ONE
+
+- [Счёт и серия · EMD.ONE](battle-report-emd/01-%D1%81%D1%87%D1%91%D1%82.png)
+- [Состав команды и статусы · EMD.ONE](battle-report-emd/02-%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2.png)
+- [Карточка выбранного героя · EMD.ONE](battle-report-emd/03-%D0%B8%D0%B3%D1%80%D0%BE%D0%BA.png)
+- [Инвентарь героя · EMD.ONE](battle-report-emd/04-%D0%B8%D0%BD%D0%B2%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D1%8C.png)
+- [Способности и перезарядка · EMD.ONE](battle-report-emd/05-%D1%81%D0%BF%D0%BE%D1%81%D0%BE%D0%B1%D0%BD%D0%BE%D1%81%D1%82%D0%B8.png)
+- [Убийство и доставка урны · EMD.ONE](battle-report-emd/06-%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D1%8F.png)
+- [Предупреждение о рифте · EMD.ONE](battle-report-emd/07-%D0%BF%D1%80%D0%B5%D0%B4%D1%83%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-%D1%80%D0%B8%D1%84%D1%82.png)
+- [Появление рифта · EMD.ONE](battle-report-emd/08-%D1%80%D0%B8%D1%84%D1%82.png)
+- [Здоровье мид-босса · EMD.ONE](battle-report-emd/09-%D0%B7%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%8C%D0%B5-%D0%B1%D0%BE%D1%81%D1%81%D0%B0.png)
+- [Появление мид-босса · EMD.ONE](battle-report-emd/10-%D0%BC%D0%B8%D0%B4-%D0%B1%D0%BE%D1%81%D1%81.png)
+- [Активные предметы · EMD.ONE](battle-report-emd/11-%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%D1%8B.png)
+- [Строения команд · EMD.ONE](battle-report-emd/12-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D1%8B-%D0%BA%D0%B0%D1%80%D1%82%D1%8B.png)
+- [Сравнение команд · EMD.ONE](battle-report-emd/13-%D1%81%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.png)
+- [Патрон · запас здоровья · EMD.ONE](battle-report-emd/14-patron.png)
+- [Страж · запас здоровья · EMD.ONE](battle-report-emd/15-guardian.png)
+- [Шагоход · запас здоровья · EMD.ONE](battle-report-emd/16-walker.png)
+- [История покупок героя · EMD.ONE](battle-report-emd/17-%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F-%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BE%D0%BA.png)
+- [Уведомление о покупке · EMD.ONE](battle-report-emd/18-%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0.png)
+
+## Боевая сводка
+
+- [Счёт и серия · Боевая сводка](battle-report/01-%D1%81%D1%87%D1%91%D1%82.png)
+- [Состав команды и статусы · Боевая сводка](battle-report/02-%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2.png)
+- [Карточка выбранного героя · Боевая сводка](battle-report/03-%D0%B8%D0%B3%D1%80%D0%BE%D0%BA.png)
+- [Инвентарь героя · Боевая сводка](battle-report/04-%D0%B8%D0%BD%D0%B2%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D1%8C.png)
+- [Способности и перезарядка · Боевая сводка](battle-report/05-%D1%81%D0%BF%D0%BE%D1%81%D0%BE%D0%B1%D0%BD%D0%BE%D1%81%D1%82%D0%B8.png)
+- [Убийство и доставка урны · Боевая сводка](battle-report/06-%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D1%8F.png)
+- [Предупреждение о рифте · Боевая сводка](battle-report/07-%D0%BF%D1%80%D0%B5%D0%B4%D1%83%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-%D1%80%D0%B8%D1%84%D1%82.png)
+- [Появление рифта · Боевая сводка](battle-report/08-%D1%80%D0%B8%D1%84%D1%82.png)
+- [Здоровье мид-босса · Боевая сводка](battle-report/09-%D0%B7%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%8C%D0%B5-%D0%B1%D0%BE%D1%81%D1%81%D0%B0.png)
+- [Появление мид-босса · Боевая сводка](battle-report/10-%D0%BC%D0%B8%D0%B4-%D0%B1%D0%BE%D1%81%D1%81.png)
+- [Активные предметы · Боевая сводка](battle-report/11-%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%D1%8B.png)
+- [Строения команд · Боевая сводка](battle-report/12-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D1%8B-%D0%BA%D0%B0%D1%80%D1%82%D1%8B.png)
+- [Сравнение команд · Боевая сводка](battle-report/13-%D1%81%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4.png)
+- [Патрон · запас здоровья · Боевая сводка](battle-report/14-patron.png)
+- [Страж · запас здоровья · Боевая сводка](battle-report/15-guardian.png)
+- [Шагоход · запас здоровья · Боевая сводка](battle-report/16-walker.png)
+- [История покупок героя · Боевая сводка](battle-report/17-%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F-%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BE%D0%BA.png)
+- [Уведомление о покупке · Боевая сводка](battle-report/18-%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0.png)
