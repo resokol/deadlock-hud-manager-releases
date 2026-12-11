@@ -64,13 +64,13 @@ jobs:
           stage() {
             local tag=$1 title=$2 notes=$3
             shift 3
-            local id file name digest bytes existing draft
-            id=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq ".[]|select(.tag_name==\"$tag\")|.id")
+            local id file name digest bytes existing draft attempt
+            id=$(gh release view "$tag" --repo "$GH_REPO" --json apiUrl --jq '.apiUrl|split("/")|last' 2>/dev/null || true)
             if [ -z "$id" ]; then
-              gh release create "$tag" --repo "$GH_REPO" --draft --prerelease --latest=false --target main --title "$title" --notes-file "$notes"
-              id=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq ".[]|select(.tag_name==\"$tag\")|.id")
+              id=$(gh api --method POST "repos/$GH_REPO/releases" -f "tag_name=$tag" -f target_commitish=main -f "name=$title" -F "body=@$notes" -F draft=true -F prerelease=true --jq .id)
             fi
-            test -n "$id"
+            [[ "$id" =~ ^[0-9]+$ ]] || { echo "::error::Missing release ID for $tag"; return 1; }
+            echo "Staging $tag, release $id"
             for file in "$@"; do
               name=$(basename "$file")
               digest="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
@@ -78,9 +78,14 @@ jobs:
               existing=$(gh api "repos/$GH_REPO/releases/$id" --jq ".assets[]|select(.name==\"$name\")|[.digest,.size]|@tsv")
               if [ -z "$existing" ]; then
                 gh release upload "$tag" "$file" --repo "$GH_REPO"
-                existing=$(gh api "repos/$GH_REPO/releases/$id" --jq ".assets[]|select(.name==\"$name\")|[.digest,.size]|@tsv")
               fi
-              test "$existing" = "$(printf '%s\t%s' "$digest" "$bytes")"
+              for attempt in {1..12}; do
+                existing=$(gh api "repos/$GH_REPO/releases/$id?verify=$attempt" --jq ".assets[]|select(.name==\"$name\")|[.digest,.size]|@tsv")
+                if [ "$existing" = "$(printf '%s\t%s' "$digest" "$bytes")" ]; then break; fi
+                sleep 3
+              done
+              test "$existing" = "$(printf '%s\t%s' "$digest" "$bytes")" || { echo "::error::Release checksum or file size differs for $name"; return 1; }
+              echo "Verified $name $digest $bytes"
             done
             draft=$(gh api "repos/$GH_REPO/releases/$id" --jq .draft)
             if [ "$draft" = true ]; then
