@@ -1,0 +1,91 @@
+name: Stage the verified HUD and Stat installers
+on:
+  push:
+    branches: [release/stage-hud-0479-stat-1076]
+permissions:
+  contents: write
+  actions: read
+concurrency: stage-hud-0479-stat-1076
+jobs:
+  publish-downloads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: resokol/deadlock-hud-manager-releases
+    steps:
+      - name: Check the source build
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/resokol/deadlock-observer-assist/actions/runs/48664006299 --jq '[.head_sha,.conclusion]|join(" ")')" = '3733a32ad6457d302f766127d972363a9188de7f success'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: resokol/deadlock-observer-assist
+          run-id: 48664006299
+          artifact-ids: 16464985840
+          path: products
+          merge-multiple: true
+      - uses: actions/checkout@v4
+        with:
+          ref: aa930001342665f8c3ca112cb9e50544909abfe4
+          path: published-mod
+          persist-credentials: false
+      - name: Verify both installers and both formats of the mod
+        run: |
+          set -euo pipefail
+          sha256sum -c <<'SUMS'
+          22d63f38334b8b1b754d971bc021fb0e12fe5b266346362b0fa07bdd2defa12b  products/Deadlock-HUD-Manager-Setup-0.4.79.exe
+          d19bcb7fbe8211e71b9f72b31b8bd69f21826eb26e6f618de4645049bec9a9ba  products/Deadlock-Stat-Manager-Setup-1.0.76.exe
+          4d197f8922f149baf1d893f5fee98677e58e43f86d4c2f082a67ebf9b2b8aa3f  products/HUD-Player-Positions-and-Stats-r6.vpk
+          4d197f8922f149baf1d893f5fee98677e58e43f86d4c2f082a67ebf9b2b8aa3f  published-mod/HUD-Player-Positions-and-Stats-r6.vpk
+          2db6f751250fb20dabdc7319307e400ef0fa93f4265dfc03492c6464d8dadc67  published-mod/HUD-Player-Positions-and-Stats-r6.zip
+          SUMS
+          test "$(stat -c '%s' products/Deadlock-HUD-Manager-Setup-0.4.79.exe)" = 285444116
+          test "$(stat -c '%s' products/Deadlock-Stat-Manager-Setup-1.0.76.exe)" = 83106072
+          unzip -p published-mod/HUD-Player-Positions-and-Stats-r6.zip HUD-Player-Positions-and-Stats-r6.vpk | cmp - products/HUD-Player-Positions-and-Stats-r6.vpk
+      - name: Publish versioned downloads for manual installation
+        run: |
+          set -euo pipefail
+          cat > hud.md <<'NOTES'
+          В режиме «Только JSON» штатная мини-карта остаётся в игре. HUD Manager передаёт статистику матча в Stat и позиции всех доступных игроков в POV. В режиме «HUD и JSON» дополнительно применяются выбранные оверлеи и оформление мини-карты.
+
+          Для запуска через Deadlock Mod Manager извлеките VPK из архива r6, включите его в активном профиле вместо прежней версии мода данных и добавьте `-condebug` в параметры запуска Deadlock. Выберите режим HUD Manager до запуска игры.
+
+          Установщик проверен на Windows. Эти файлы доступны для ручной установки.
+          NOTES
+          cat > stat.md <<'NOTES'
+          Stat Manager получает данные из HUD Manager, сохраняет статистику матчей и отдаёт выбранные разделы по единой JSON-ссылке. Выгрузки Google Sheets и существующие привязки сохраняются.
+
+          Турниры, команды, игроков, составы, логотипы и очки за результат серии настраивают в HUD Manager. Stat получает эти сведения вместе с матчами.
+
+          Установщик проверен на Windows. Этот файл доступен для ручной установки.
+          NOTES
+          stage() {
+            local tag=$1 title=$2 notes=$3
+            shift 3
+            local id file name digest bytes existing draft
+            id=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq ".[]|select(.tag_name==\"$tag\")|.id")
+            if [ -z "$id" ]; then
+              gh release create "$tag" --repo "$GH_REPO" --draft --prerelease --latest=false --target main --title "$title" --notes-file "$notes"
+              id=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq ".[]|select(.tag_name==\"$tag\")|.id")
+            fi
+            test -n "$id"
+            for file in "$@"; do
+              name=$(basename "$file")
+              digest="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+              bytes=$(stat -c '%s' "$file")
+              existing=$(gh api "repos/$GH_REPO/releases/$id" --jq ".assets[]|select(.name==\"$name\")|[.digest,.size]|@tsv")
+              if [ -z "$existing" ]; then
+                gh release upload "$tag" "$file" --repo "$GH_REPO"
+                existing=$(gh api "repos/$GH_REPO/releases/$id" --jq ".assets[]|select(.name==\"$name\")|[.digest,.size]|@tsv")
+              fi
+              test "$existing" = "$(printf '%s\t%s' "$digest" "$bytes")"
+            done
+            draft=$(gh api "repos/$GH_REPO/releases/$id" --jq .draft)
+            if [ "$draft" = true ]; then
+              gh release edit "$tag" --repo "$GH_REPO" --draft=false --prerelease --latest=false
+            fi
+          }
+          stage v0.4.79 'Deadlock HUD Manager 0.4.79' hud.md products/Deadlock-HUD-Manager-Setup-0.4.79.exe published-mod/HUD-Player-Positions-and-Stats-r6.vpk published-mod/HUD-Player-Positions-and-Stats-r6.zip
+          stage dsm-v1.0.76 'Deadlock Stat Manager 1.0.76' stat.md products/Deadlock-Stat-Manager-Setup-1.0.76.exe
